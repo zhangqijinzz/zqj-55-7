@@ -10,6 +10,7 @@ import {
   Star,
   ChevronRight,
   Plus,
+  Flame,
 } from 'lucide-react';
 import { useMuseumStore } from '../store/useMuseumStore';
 import { inspirationThemes } from '../utils/mockData';
@@ -83,6 +84,7 @@ export default function Home() {
     { label: '收藏展品', value: exhibits.length, icon: Bookmark, color: 'text-mint-500', bg: 'bg-mint-100' },
     { label: '主题策展', value: exhibitions.length, icon: LayoutGrid, color: 'text-coral-500', bg: 'bg-coral-100' },
     { label: '参观天数', value: visitRecords.length, icon: Calendar, color: 'text-sky-500', bg: 'bg-sky-100' },
+    { label: '连续打卡', value: challengeStats.streak, icon: Flame, color: 'text-orange-500', bg: 'bg-orange-100', linkTo: '/checkin' },
     { label: '挑战次数', value: challengeStats.total, icon: Star, color: 'text-lavender-500', bg: 'bg-lavender-100' },
   ];
 
@@ -113,7 +115,7 @@ export default function Home() {
         className="px-4 -mt-6 relative z-10"
       >
         <div className="bg-white rounded-3xl shadow-card p-5 paper-texture">
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-5 gap-1">
             {statItems.map((stat, index) => (
               <motion.div
                 key={stat.label}
@@ -122,11 +124,23 @@ export default function Home() {
                 transition={{ delay: 0.2 + index * 0.1 }}
                 className="text-center"
               >
-                <div className={`w-12 h-12 ${stat.bg} rounded-2xl flex items-center justify-center mx-auto mb-2`}>
-                  <stat.icon size={22} className={stat.color} />
-                </div>
-                <p className="text-2xl font-bold text-gray-800">{stat.value}</p>
-                <p className="text-xs text-gray-500 mt-0.5">{stat.label}</p>
+                {stat.linkTo ? (
+                  <Link to={stat.linkTo} className="block">
+                    <div className={`w-12 h-12 ${stat.bg} rounded-2xl flex items-center justify-center mx-auto mb-2 transition-transform hover:scale-110`}>
+                      <stat.icon size={22} className={stat.color} />
+                    </div>
+                    <p className="text-2xl font-bold text-gray-800">{stat.value}</p>
+                    <p className="text-xs text-gray-500 mt-0.5">{stat.label}</p>
+                  </Link>
+                ) : (
+                  <>
+                    <div className={`w-12 h-12 ${stat.bg} rounded-2xl flex items-center justify-center mx-auto mb-2`}>
+                      <stat.icon size={22} className={stat.color} />
+                    </div>
+                    <p className="text-2xl font-bold text-gray-800">{stat.value}</p>
+                    <p className="text-xs text-gray-500 mt-0.5">{stat.label}</p>
+                  </>
+                )}
               </motion.div>
             ))}
           </div>

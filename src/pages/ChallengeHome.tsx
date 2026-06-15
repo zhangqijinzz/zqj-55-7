@@ -1,6 +1,6 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Trophy, Star, Flame, Award, ChevronRight, Zap } from 'lucide-react';
+import { Trophy, Star, Flame, Award, ChevronRight, Zap, Calendar } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import { useMuseumStore } from '../store/useMuseumStore';
 
@@ -81,13 +81,13 @@ export default function ChallengeHome() {
               <p className="text-2xl font-bold text-gray-800">{stats.total}</p>
               <p className="text-xs text-gray-500">完成挑战</p>
             </div>
-            <div className="text-center">
+            <Link to="/checkin" className="text-center block transition-transform hover:scale-105">
               <div className="w-12 h-12 bg-orange-100 rounded-2xl flex items-center justify-center mx-auto mb-2">
                 <Flame size={22} className="text-orange-500" />
               </div>
               <p className="text-2xl font-bold text-gray-800">{stats.streak}</p>
               <p className="text-xs text-gray-500">连续打卡</p>
-            </div>
+            </Link>
             <div className="text-center">
               <div className="w-12 h-12 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-2">
                 <Star size={22} className="text-purple-500" />

@@ -14,6 +14,7 @@ import ExhibitionDetail from "@/pages/ExhibitionDetail";
 import RouteMap from "@/pages/RouteMap";
 import ChallengeHome from "@/pages/ChallengeHome";
 import ChallengePlay from "@/pages/ChallengePlay";
+import CheckInCalendar from "@/pages/CheckInCalendar";
 
 const mainRoutes = [
   '/',
@@ -21,6 +22,7 @@ const mainRoutes = [
   '/exhibitions',
   '/route',
   '/challenge',
+  '/checkin',
 ];
 
 function AppContent() {
@@ -54,6 +56,7 @@ function AppContent() {
             <Route path="/route" element={<RouteMap />} />
             <Route path="/challenge" element={<ChallengeHome />} />
             <Route path="/challenge/play" element={<ChallengePlay />} />
+            <Route path="/checkin" element={<CheckInCalendar />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </motion.div>

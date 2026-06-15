@@ -22,6 +22,7 @@ interface MuseumStore extends AppState {
   
   addChallengeRecord: (record: Omit<ChallengeRecord, 'id' | 'completedAt'>) => void;
   getChallengeStats: () => { total: number; streak: number };
+  getCheckInDates: () => Set<string>;
   
   getVisitRecords: () => { date: string; count: number }[];
   getTodayVisits: () => Exhibit[];
@@ -244,6 +245,17 @@ export const useMuseumStore = create<MuseumStore>((set, get) => ({
     }
     
     return { total, streak };
+  },
+  
+  getCheckInDates: () => {
+    const { challengeRecords } = get();
+    const dates = new Set<string>();
+    challengeRecords.forEach(record => {
+      const d = new Date(record.completedAt);
+      const dateStr = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      dates.add(dateStr);
+    });
+    return dates;
   },
   
   getVisitRecords: () => {
